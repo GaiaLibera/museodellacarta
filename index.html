@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondazione Valle delle Cartiere — Museo della Carta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header fisso: logo quadrato a sinistra, hamburger a destra -->
+  <header class="site-header">
+    <a href="#top" class="logo-box" aria-label="Home Fondazione Valle delle Cartiere">
+      <img src="img/logo.png" alt="Logo Fondazione Valle delle Cartiere" onerror="this.style.display='none'; this.parentElement.textContent='VC';" />
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Drawer menu ispirato a menu.png -->
+  <nav id="main-nav" class="drawer-nav" aria-label="Navigazione principale">
+    <div class="drawer-media">
+      <img src="img/hero.jpg" alt="Dettaglio opera in Valle delle Cartiere" />
+      <div class="drawer-square" aria-hidden="true"></div>
+    </div>
+
+    <div class="drawer-panel">
+      <button class="drawer-arrow-close" type="button" aria-label="Chiudi menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M5 19L19 5M7 5h12v12" />
+        </svg>
+      </button>
+
+      <ul class="drawer-list">
+        <li><a href="#fondazione">FONDAZIONE</a></li>
+        <li><a href="#museo">MUSEO</a></li>
+        <li><a href="#eventi">MOSTRE</a></li>
+        <li><a href="#valle">VALLE DELLE CARTIERE</a></li>
+        <li><a href="#eventi">BLOG</a></li>
+        <li><a href="#contatti">CONTATTI</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Hero a tutta altezza con riquadro CARTOGRAFIE animato in loop -->
+    <section class="hero" aria-label="Mostra in evidenza">
+      <img src="img/hero.jpg" alt="Installazione artistica in sala" class="hero-bg-img" />
+
+      <div class="hero-card-wrap">
+        <div class="hero-card">
+          <h1>CARTOGRAFIE</h1>
+          <p class="hero-date">19 MAY</p>
+          <p class="hero-subtitle">Esplora il ruolo della carta nel mondo della navigazione</p>
+          <a href="#fondazione" class="btn btn-light">Scopri di più</a>
+        </div>
+      </div>
+
+      <a href="#fondazione" class="hero-arrow" aria-label="Scorri alle sezioni successive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 5l14 14M19 5v14H5" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- Riga 1: Fondazione -->
+    <section id="fondazione" class="row-band intro-band">
+      <div class="band-inner">
+        <h2 class="display-title">
+          <span class="title-big">FONDAZIONE</span>
+          <span class="title-sub">VALLE DELLE CARTIERE</span>
+        </h2>
+        <p class="band-text">
+          Il recupero degli edifici di Maina Inferiore, eseguito tra il 2000 e il 2007, fu volto al ripristino di un Polo produttivo di alto valore con riferimento alle carte artigianali speciali e alle carte filigranate.
+        </p>
+        <a href="#museo" class="btn btn-dark">Chi siamo</a>
+      </div>
+      <div class="band-square" aria-hidden="true"></div>
+    </section>
+
+    <!-- Righe Eventi & News (altezza uniforme) -->
+    <section id="eventi" class="events-band" aria-label="Eventi e News">
+      <a href="#" class="event-row">
+        <div class="event-title">VERNISSAGE ABRAMOVIC</div>
+        <div class="event-thumb">
+          <img src="img/evento-1.jpg" alt="Vernissage Abramovic" />
+        </div>
+        <div class="event-meta">
+          <span class="event-date">11 MAY 2024</span>
+          <span class="event-cat">EVENTI</span>
+        </div>
+      </a>
+
+      <a href="#" class="event-row">
+        <div class="event-title">WORKSHOP: DOVE SONO I FIORI</div>
+        <div class="event-thumb">
+          <img src="img/evento-2.jpg" alt="Workshop: Dove sono i fiori" />
+        </div>
+        <div class="event-meta">
+          <span class="event-date">11 MAY 2024</span>
+          <span class="event-cat">NEWS</span>
+        </div>
+      </a>
+
+      <a href="#" class="event-row">
+        <div class="event-title">LABORATORIO 2024 CON STANLEY BROUWN</div>
+        <div class="event-thumb">
+          <img src="img/evento-3.jpg" alt="Laboratorio 2024 con Stanley Brouwn" />
+        </div>
+        <div class="event-meta">
+          <span class="event-date">11 MAY 2024</span>
+          <span class="event-cat">NEWS</span>
+        </div>
+      </a>
+
+      <a href="#" class="event-row archive-row">
+        <div class="event-title">ARCHIVIO EVENTI &amp; NEWS</div>
+        <div class="row-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 5l14 14M19 5v14H5" />
+          </svg>
+        </div>
+      </a>
+    </section>
+
+    <!-- Riga Museo della Carta (altezza fissa responsive + ritaglio) -->
+    <section id="museo" class="split-row">
+      <div class="split-media">
+        <img src="img/museo.jpg" alt="Interno del Museo della Carta" />
+        <div class="media-square top-right" aria-hidden="true"></div>
+      </div>
+      <div class="split-content">
+        <h2 class="split-title">
+          <span class="title-big">MUSEO</span>
+          <span class="title-sub">DELLA CARTA</span>
+        </h2>
+        <p class="band-text">
+          Il recupero degli edifici di Maina Inferiore, eseguito tra il 2000 e il 2007, fu volto al ripristino di un Polo produttivo di alto valore con riferimento alle carte artigianali speciali e alle carte filigranate.
+        </p>
+        <a href="#" class="btn btn-dark">Storia del museo</a>
+      </div>
+    </section>
+
+    <!-- Riga Valle delle Cartiere (altezza fissa responsive + ritaglio) -->
+    <section id="valle" class="split-row split-reverse">
+      <div class="split-content">
+        <h2 class="split-title">
+          <span class="title-big">VALLE</span>
+          <span class="title-sub">DELLE CARTIERE</span>
+        </h2>
+        <p class="band-text">
+          Il recupero degli edifici di Maina Inferiore, eseguito tra il 2000 e il 2007, fu volto al ripristino di un Polo produttivo di alto valore con riferimento alle carte artigianali speciali e alle carte filigranate.
+        </p>
+        <div class="btn-group">
+          <a href="#" class="btn btn-dark">Storia</a>
+          <a href="#" class="btn btn-dark">Scavi</a>
+          <a href="#" class="btn btn-dark">Percorsi</a>
+        </div>
+      </div>
+      <div class="split-media">
+        <img src="img/valle.jpg" alt="Foto storica della Valle delle Cartiere" class="grayscale" />
+        <div class="media-square top-left" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Fascia finale con freccia grande -->
+    <section id="contatti" class="cta-row">
+      <a href="mailto:museo@valledellecartiere.it" class="cta-link">
+        <span>RICHIEDI INFORMAZIONI</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M5 5l14 14M19 5v14H5" />
+        </svg>
+      </a>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p>Tel. <a href="tel:0365641050">0365 641050</a></p>
+        <p>Cell. <a href="tel:3389336451">338 9336451</a></p>
+        <p class="mt-2"><a href="mailto:museo@valledellecartiere.it">museo@valledellecartiere.it</a></p>
+        <p class="mt-2">
+          Ufficio Cultura Comune<br />
+          di Toscolano Maderno<br />
+          0365 546064
+        </p>
+        <p class="mt-2">
+          Via Valle delle Cartiere, 25088<br />
+          Toscolano Maderno (BS)
+        </p>
+      </div>
+
+      <div class="footer-col footer-right">
+        <div>
+          <p>Orari di apertura</p>
+          <p>Dal 29 marzo al 13 ottobre 2024</p>
+          <p>Lun - Dom: 10.00 – 18.00</p>
+        </div>
+
+        <div class="partner-logos">
+          <img src="img/logo-comune.png" alt="Comune di Toscolano Maderno" />
+          <img src="img/logo-gardamusei.png" alt="Garda Musei" />
+          <img src="img/logo-ecomuseo.png" alt="EcoMuseo Valle delle Cartiere" />
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© Fondazione Valle delle Cartiere Centro di Eccellenza Polo cartario di Maina Inferiore Privacy Policy - Cookie Policy - Design by Gaia Di Donna</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
