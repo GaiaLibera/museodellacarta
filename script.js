@@ -92,3 +92,28 @@ document.addEventListener('keydown', (event) => {
   syncState();
   mq.addEventListener('change', syncState);
 })();
+
+
+
+
+
+
+(() => {
+  const header = document.querySelector(".site-header");
+  const hero = document.querySelector(".hero");
+  if (!header) return;
+
+  const updateHeader = () => {
+    if (!hero) {
+      header.classList.add("is-solid");
+      return;
+    }
+
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    header.classList.toggle("is-scrolled", heroBottom <= header.offsetHeight);
+  };
+
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  window.addEventListener("resize", updateHeader, { passive: true });
+})();

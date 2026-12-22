@@ -82,11 +82,21 @@ a {
   top: 0;
   left: 0;
   right: 0;
+  height: var(--unit);
+  background: transparent;
+  border-bottom: var(--line) solid transparent;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   z-index: 400;
   pointer-events: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.site-header.is-scrolled,
+.site-header.is-solid {
+  background: var(--white);
+  border-bottom-color: var(--black);
 }
 
 .logo-box,
@@ -218,8 +228,9 @@ a {
 .drawer-list a {
   font-size: var(--text-lg);
   font-weight: 300;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   line-height: 1.08;
+  text-transform: uppercase;
   display: inline-block;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
@@ -942,5 +953,230 @@ a {
   .drawer-panel {
     animation: none;
     transition: none;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.foundation-page {
+  padding-top: var(--unit);
+}
+
+/* Breadcrumb */
+.breadcrumb-bar {
+  border-bottom: var(--line) solid var(--black);
+  background: var(--white);
+}
+
+.breadcrumb-inner {
+  height: calc(var(--unit) * 0.85);
+  padding: 0 var(--unit);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.breadcrumb-inner a {
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.breadcrumb-inner a:hover {
+  opacity: 0.65;
+  text-decoration: underline;
+}
+
+/* Intestazione Fondazione */
+.foundation-hero {
+  padding: calc(var(--unit) * 0.75) var(--unit) var(--unit);
+  border-bottom: var(--line) solid var(--black);
+}
+
+.foundation-title {
+  line-height: 0.96;
+  margin-bottom: calc(var(--unit) * 0.55);
+}
+
+.foundation-intro {
+  margin-left: 50%;
+  width: 50%;
+  padding-left: calc(var(--unit) * 0.35);
+}
+
+.foundation-intro .band-text {
+  max-width: 100%;
+  margin-bottom: calc(var(--unit) * 0.45);
+}
+
+.foundation-intro .btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: calc(var(--unit) * 0.35);
+  width: 100%;
+}
+
+.foundation-intro .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 20px;
+}
+
+/* Scacchiera asimmetrica desktop */
+.foundation-grid {
+  width: 100%;
+  --row-h: clamp(280px, 31vw, 420px);
+}
+
+.foundation-row {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  gap: 0;
+  height: var(--row-h);
+  overflow: hidden;
+}
+
+.foundation-cell {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.foundation-empty {
+  background: var(--white);
+}
+
+.foundation-media {
+  background: var(--gray-bg);
+}
+
+.foundation-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.foundation-copy {
+  background: var(--white);
+  padding: var(--unit) calc(var(--unit) * 0.75) var(--unit) var(--unit);
+  display: flex;
+  align-items: center;
+}
+
+.foundation-note {
+  max-width: 100%;
+  font-size: var(--text-md);
+  line-height: 1.45;
+}
+
+/* Separatore bianco tra CTA e Footer */
+.foundation-page .cta-row {
+  border-bottom: var(--line) solid var(--white);
+}
+
+/* Responsive mobile: testo piccolo prima delle immagini, poi foto 1 / foto 2 / foto 3 con bordi */
+@media (max-width: 860px) {
+  .breadcrumb-inner {
+    padding: 0 16px;
+    font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+  }
+
+  .foundation-hero {
+    padding: 28px 16px 32px;
+    border-bottom: var(--line) solid var(--black);
+  }
+
+  .foundation-intro {
+    margin-left: 0;
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .foundation-intro .btn-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .foundation-grid {
+    display: flex;
+    flex-direction: column;
+    --row-h: auto;
+  }
+
+  .foundation-row {
+    display: contents;
+  }
+
+  .foundation-empty {
+    display: none;
+  }
+
+  /* Ordine esatto richiesto */
+  .foundation-note-row .foundation-copy {
+    order: 1;
+    height: auto;
+    padding: 20px 16px;
+    border-bottom: var(--line) solid var(--black);
+  }
+
+  .foundation-note {
+    text-transform: lowercase;
+    font-size: clamp(0.88rem, 3.6vw, 0.98rem);
+    line-height: 1.45;
+  }
+
+  .foundation-media-row:nth-of-type(1) .foundation-media {
+    order: 2;
+  }
+
+  .foundation-note-row .foundation-media {
+    order: 3;
+  }
+
+  .foundation-media-row:nth-of-type(3) .foundation-media {
+    order: 4;
+  }
+
+  .foundation-media {
+    height: clamp(230px, 64vw, 330px);
+    border-bottom: var(--line) solid var(--black);
+  }
+
+  /* Ultima immagine attaccata alla CTA senza doppio bordo */
+  .foundation-media-row:nth-of-type(3) .foundation-media {
+    border-bottom: 0;
   }
 }
