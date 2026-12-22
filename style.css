@@ -984,6 +984,7 @@ a {
 
 
 
+
 .foundation-page {
   padding-top: var(--unit);
 }
@@ -1178,5 +1179,300 @@ a {
   /* Ultima immagine attaccata alla CTA senza doppio bordo */
   .foundation-media-row:nth-of-type(3) .foundation-media {
     border-bottom: 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.exhibitions-page {
+  padding-top: var(--unit);
+  --exhibition-row-h: clamp(58px, 6.2vw, 82px);
+  /* Altezza target condivisa da titolo, stato e date */
+  --exhibition-type-h: var(--text-xl);
+}
+
+/* Righe principali mostre */
+.exhibitions-list {
+  width: 100%;
+}
+
+.exhibition-item {
+  border-bottom: var(--line) solid var(--black);
+  background: var(--white);
+}
+
+.exhibition-item:nth-child(3n + 1) { --marquee-delay: 0s; }
+.exhibition-item:nth-child(3n + 2) { --marquee-delay: -8s; }
+.exhibition-item:nth-child(3n + 3) { --marquee-delay: -16s; }
+
+.exhibition-row {
+  position: relative;
+  display: block; /* niente colonna fissa che fa da bordo bianco */
+  height: var(--exhibition-row-h);
+  padding: 0;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.exhibition-row:hover,
+.exhibition-item.is-open .exhibition-row {
+  background: #f5f5f5;
+}
+
+.exhibition-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.exhibition-marquee {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+}
+
+.exhibition-group {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
+  /* Stesso spazio identico tra fine di un gruppo e inizio del clone */
+  margin-right: clamp(28px, 4vw, 64px);
+  padding-right: 0;
+  flex-shrink: 0;
+}
+
+/* Stato e date: due righe impilate che sommano l'altezza del titolo grande */
+.exhibition-badge,
+.exhibition-dates {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(var(--exhibition-type-h) * 0.92);
+  font-size: calc(var(--exhibition-type-h) * 0.42);
+  font-weight: 300;
+  font-synthesis-weight: none;
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.exhibition-badge.is-urgent { color: #e11d1d; }
+.exhibition-badge.is-active { color: #22b12b; }
+.exhibition-badge.is-upcoming { color: #1d4ed8; }
+
+.exhibition-dates {
+  font-weight: 300;
+  font-synthesis-weight: none;
+}
+
+.exhibition-title {
+  display: inline-flex;
+  align-items: center;
+  height: var(--exhibition-type-h);
+  font-size: var(--exhibition-type-h);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Stato scorrevole attivato via JS solo quando la riga supera la larghezza disponibile */
+.exhibition-item.is-marquee .exhibition-marquee {
+  animation: marqueeLoop 24s linear infinite;
+  animation-delay: var(--marquee-delay, 0s);
+  will-change: transform;
+}
+
+.exhibition-item.is-marquee .exhibition-row:hover .exhibition-marquee {
+  animation-play-state: paused;
+}
+
+.exhibition-arrow {
+  position: relative;
+  z-index: 2;
+  background: inherit;
+  width: var(--unit);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+}
+
+.exhibition-arrow svg {
+  width: 62%;
+  height: auto;
+  transition: transform 0.22s ease;
+}
+
+.exhibition-row:hover .exhibition-arrow svg {
+  transform: translate(3px, 3px);
+}
+
+/* Riga immagine: stessa altezza esatta delle righe mostre */
+.exhibition-preview {
+  display: none;
+  width: 100%;
+  height: var(--exhibition-row-h);
+  overflow: hidden;
+  border-top: var(--line) solid var(--black);
+  background: var(--gray-bg);
+}
+
+.exhibition-item.is-open .exhibition-preview {
+  display: block;
+}
+
+.exhibition-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* Mostre passate */
+.past-exhibitions {
+  width: 100%;
+}
+
+.past-header,
+.past-row a,
+.load-more-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: calc(var(--unit) * 0.72);
+  padding: 10px var(--unit);
+  border-bottom: var(--line) solid var(--black);
+  background: var(--white);
+  color: var(--black);
+}
+
+.past-header h2 {
+  font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.past-list {
+  list-style: none;
+}
+
+.past-row a {
+  gap: 6px;
+  font-size: clamp(0.88rem, 1.15vw, 1.08rem);
+  text-transform: uppercase;
+  transition: background-color 0.18s ease;
+}
+
+.past-row a:hover {
+  background: #f5f5f5;
+}
+
+.past-row strong {
+  font-weight: 700;
+}
+
+.load-more-row {
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  font-family: var(--font-main);
+  font-size: clamp(0.88rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.load-more-row:hover {
+  background: #f5f5f5;
+}
+
+/* Separatore bianco tra CTA e Footer */
+.exhibitions-page .cta-row {
+  border-bottom: var(--line) solid var(--white);
+}
+
+@media (max-width: 860px) {
+  .exhibitions-page {
+    --mobile-inset: 16px; /* cambia in 8px se vuoi tutto più a filo */
+    --ui-text-mobile: clamp(0.9rem, 3.8vw, 1.05rem);
+  }
+
+  .exhibitions-page .breadcrumb-inner,
+  .exhibitions-page .past-header h2,
+  .exhibitions-page .past-row a,
+  .exhibitions-page .load-more-row {
+    font-size: var(--ui-text-mobile);
+  }
+
+  .exhibitions-page .breadcrumb-inner {
+    padding: 0 var(--mobile-inset);
+  }
+
+  .exhibitions-page .past-header,
+  .exhibitions-page .past-row a,
+  .exhibitions-page .load-more-row {
+    padding: 12px var(--mobile-inset);
+  }
+
+  .exhibitions-page .cta-link {
+    margin-right: 0;
+    padding: 0 var(--mobile-inset);
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .exhibitions-page .cta-link span {
+    padding: 0;
+    font-size: var(--ui-text-mobile);
+  }
+
+  .exhibitions-page .cta-link svg {
+    margin-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-item.is-marquee .exhibition-marquee {
+    animation: none;
   }
 }

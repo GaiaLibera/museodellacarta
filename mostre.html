@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mostre — Fondazione Valle delle Cartiere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="mostre.css" />
+</head>
+<body>
+  <header class="site-header is-solid">
+    <a class="logo-box" href="index.html" aria-label="Home Fondazione Valle delle Cartiere">
+      <img src="img/logo.png" alt="Logo Fondazione Valle delle Cartiere" />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="main-nav">
+      <svg class="hamburger-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="square" aria-hidden="true">
+        <line class="line-top" x1="3" y1="6" x2="21" y2="6" />
+        <line class="line-mid" x1="3" y1="12" x2="21" y2="12" />
+        <line class="line-bot" x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+  </header>
+
+  <nav id="main-nav" class="drawer-nav" aria-label="Menu principale">
+    <div class="drawer-panel">
+      <ul class="drawer-list">
+        <li><a href="fondazione.html">Fondazione</a></li>
+        <li><a href="museo.html">Museo</a></li>
+        <li><a href="valle.html">Valle</a></li>
+        <li><a href="mostre.html" aria-current="page">Mostre</a></li>
+        <li><a href="archivio.html">Archivio Eventi &amp; News</a></li>
+        <li><a href="contatti.html">Contatti</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="exhibitions-page">
+    <div class="breadcrumb-bar">
+      <div class="breadcrumb-inner">
+        <a href="index.html">HOME</a>
+        <span>/</span>
+        <span>MOSTRE</span>
+      </div>
+    </div>
+
+    <section class="exhibitions-list" aria-label="Mostre in corso e in programma">
+      <article class="exhibition-item">
+        <a class="exhibition-row" href="mostra-dettaglio.html?slug=marina-abramovic">
+          <div class="exhibition-viewport">
+            <div class="exhibition-marquee">
+              <div class="exhibition-group">
+                <span class="exhibition-badge is-urgent">ULTIMI<br />GIORNI</span>
+                <h2 class="exhibition-title">MARINA ABRAMOVICH: Transforming Energy</h2>
+                <span class="exhibition-dates">11 MAY 2024<br />19 JUN 2024</span>
+              </div>
+            </div>
+          </div>
+          <span class="exhibition-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square">
+              <path d="M5 5l14 14M19 5v14H5" />
+            </svg>
+          </span>
+        </a>
+      </article>
+
+      <article class="exhibition-item">
+        <a class="exhibition-row" href="mostra-dettaglio.html?slug=stanley-brouwn">
+          <div class="exhibition-viewport">
+            <div class="exhibition-marquee">
+              <div class="exhibition-group">
+                <span class="exhibition-badge is-active">IN CORSO</span>
+                <h2 class="exhibition-title">STANLEY BROUWN: Historical Works</h2>
+                <span class="exhibition-dates">11 MAY 2024<br />19 JUN 2024</span>
+              </div>
+            </div>
+          </div>
+          <span class="exhibition-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square">
+              <path d="M5 5l14 14M19 5v14H5" />
+            </svg>
+          </span>
+        </a>
+      </article>
+
+      <article class="exhibition-item">
+        <a class="exhibition-row" href="mostra-dettaglio.html?slug=anselm-kiefer-dove-sono">
+          <div class="exhibition-viewport">
+            <div class="exhibition-marquee">
+              <div class="exhibition-group">
+                <span class="exhibition-badge is-upcoming">IN PROGRAMMA</span>
+                <h2 class="exhibition-title">ANSELM KIEFER: DOVE SONO</h2>
+                <span class="exhibition-dates">11 MAY 2024<br />19 JUN 2024</span>
+              </div>
+            </div>
+          </div>
+          <span class="exhibition-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square">
+              <path d="M5 5l14 14M19 5v14H5" />
+            </svg>
+          </span>
+        </a>
+      </article>
+
+      <article class="exhibition-item is-open">
+        <a class="exhibition-row" href="mostra-dettaglio.html?slug=manus-choro">
+          <div class="exhibition-viewport">
+            <div class="exhibition-marquee">
+              <div class="exhibition-group">
+                <span class="exhibition-badge is-active">IN CORSO</span>
+                <h2 class="exhibition-title">MANUS CHORO: contemporary art</h2>
+                <span class="exhibition-dates">11 MAY 2024<br />19 JUN 2024</span>
+              </div>
+            </div>
+          </div>
+          <span class="exhibition-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square">
+              <path d="M5 5l14 14M19 5v14H5" />
+            </svg>
+          </span>
+        </a>
+        <div class="exhibition-preview">
+          <img src="img/evento-1.jpg" alt="Dettaglio fotografico per Manus Choro" />
+        </div>
+      </article>
+    </section>
+
+    <section class="past-exhibitions" aria-labelledby="past-exhibitions-heading">
+      <div class="past-header">
+        <h2 id="past-exhibitions-heading">MOSTRE PASSATE</h2>
+      </div>
+
+      <ul class="past-list" id="past-exhibitions-list">
+        <li class="past-row">
+          <a href="mostra-dettaglio.html?slug=manus-choro-2023">
+            <strong>MANUS CHORO</strong> <span>/ 00 MES 0000</span>
+          </a>
+        </li>
+        <li class="past-row">
+          <a href="mostra-dettaglio.html?slug=manus-choro-2022">
+            <strong>MANUS CHORO</strong> <span>/ 00 MES 0000</span>
+          </a>
+        </li>
+        <li class="past-row">
+          <a href="mostra-dettaglio.html?slug=manus-choro-2021">
+            <strong>MANUS CHORO</strong> <span>/ 00 MES 0000</span>
+          </a>
+        </li>
+        <li class="past-row">
+          <a href="mostra-dettaglio.html?slug=manus-choro-2020">
+            <strong>MANUS CHORO</strong> <span>/ 00 MES 0000</span>
+          </a>
+        </li>
+        <li class="past-row">
+          <a href="mostra-dettaglio.html?slug=manus-choro-2019">
+            <strong>MANUS CHORO</strong> <span>/ 00 MES 0000</span>
+          </a>
+        </li>
+      </ul>
+
+      <button class="load-more-row" type="button" id="load-more-exhibitions">
+        CARICA ALTRE
+      </button>
+    </section>
+
+    <div class="cta-row">
+      <a class="cta-link" href="contatti.html">
+        <span>Richiedi Informazioni</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true">
+          <path d="M5 5l14 14M19 5v14H5" />
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <p>Tel. <a href="tel:0365641050">0365 641050</a></p>
+        <p>Cell. <a href="tel:3389336451">338 9336451</a></p>
+        <p class="mt-2"><a href="mailto:museo@valledellecartiere.it">museo@valledellecartiere.it</a></p>
+        <p class="mt-2">Ufficio Cultura Comune<br />di Toscolano Maderno<br />0365 546064</p>
+        <p class="mt-2">Via Valle delle Cartiere, 25088<br />Toscolano Maderno (BS)</p>
+      </div>
+
+      <div class="footer-col footer-right">
+        <p>Orari di apertura<br />Dal 29 marzo al 13 ottobre 2024<br />Lun - Dom: 10.00 – 18.00</p>
+        <div class="partner-logos">
+          <img src="img/logo-comune.png" alt="Comune di Toscolano Maderno" />
+          <img src="img/logo-garda-musei.png" alt="Garda Musei" />
+          <img src="img/logo-ecomuseo.png" alt="EcoMuseo Valle delle Cartiere" />
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © Fondazione Valle delle Cartiere Centro di Eccellenza Polo cartario di Maina Inferiore - Privacy Policy - Cookie Policy - Design by Gaia Di Donna
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
